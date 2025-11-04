@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://b1jikudepmikk"]
+[gd_scene load_steps=9 format=3 uid="uid://b1jikudepmikk"]
 
 [ext_resource type="Texture2D" uid="uid://b8qbgb6u4bpnq" path="res://assets/sprites/playerGrey_up1.png" id="1_mdl7e"]
 [ext_resource type="Script" uid="uid://c1qfijk5biirm" path="res://scripts/player.gd" id="1_qu4a1"]
 [ext_resource type="Texture2D" uid="uid://bk2vc1fe167ee" path="res://assets/sprites/playerGrey_up2.png" id="2_qu4a1"]
 [ext_resource type="Texture2D" uid="uid://f5t0sgwejrfo" path="res://assets/sprites/playerGrey_walk1.png" id="3_70d11"]
 [ext_resource type="Texture2D" uid="uid://bulklxgxwrqg4" path="res://assets/sprites/playerGrey_walk2.png" id="4_cw2d6"]
+[ext_resource type="PackedScene" uid="uid://fq4ltjop8hl8" path="res://scenes/Mob.tscn" id="6_70d11"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_khinc"]
 animations = [{
@@ -36,13 +37,19 @@ radius = 25.0
 height = 64.0
 
 [node name="Player" type="Area2D"]
+scale = Vector2(1.1, 1.1)
 script = ExtResource("1_qu4a1")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_khinc")
-animation = &"up"
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_mdl7e")
+
+[node name="Mob" parent="." instance=ExtResource("6_70d11")]
+position = Vector2(99, 109)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
